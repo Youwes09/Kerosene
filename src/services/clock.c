@@ -1,18 +1,19 @@
 #include <time.h>
 #include <gtk/gtk.h>
-#include "core/state.h"
+#include "services/clock.h"
 
-static GtkWidget *label = NULL;
+static gboolean update_clk(gpointer data) {
+    GtkWidget *label = GTK_WIDGET(data);
+    time_t     t     = time(NULL);
+    struct tm  tm_buf;
+    char       buf[32];
 
-gboolean update_clk(gpointer d) {
-    time_t t = time(NULL);
-    strftime(global_state.clock_text, 32, "%H:%M:%S", localtime(&t));
-    if (label) gtk_label_set_text(GTK_LABEL(label), global_state.clock_text);
-    return 1;
+    strftime(buf, sizeof(buf), "%H:%M:%S", localtime_r(&t, &tm_buf));
+    gtk_label_set_text(GTK_LABEL(label), buf);
+    return G_SOURCE_CONTINUE;
 }
 
-void init_clock_service(GtkWidget *l) {
-    label = l;
-    update_clk(NULL);
-    g_timeout_add_seconds(1, update_clk, NULL);
+void init_clock_service(GtkWidget *label) {
+    update_clk(label);
+    g_timeout_add_seconds(1, update_clk, label);
 }

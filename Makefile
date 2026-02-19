@@ -1,16 +1,31 @@
-CC = gcc
-CFLAGS = -O3 -Wall -I./include `pkg-config --cflags gtk+-3.0 gtk-layer-shell-0`
-LIBS = `pkg-config --libs gtk+-3.0 gtk-layer-shell-0`
-SRCS = src/main.c src/core/state.c src/services/battery.c src/services/clock.c src/services/workspaces.c
-TARGET = kerosene
+CC       = gcc
+CFLAGS   = -Wall -Wextra `pkg-config --cflags gtk+-3.0 glib-2.0 gio-unix-2.0 gtk-layer-shell-0` -Iinclude
+LIBS     = `pkg-config --libs gtk+-3.0 glib-2.0 gio-unix-2.0 gtk-layer-shell-0`
+BUILD_DIR = build
+SRC_DIR   = src
 
-all: css $(TARGET)
+SRCS = $(SRC_DIR)/main.c \
+       $(SRC_DIR)/services/clock.c \
+       $(SRC_DIR)/services/battery.c \
+       $(SRC_DIR)/services/sys_info.c \
+       $(SRC_DIR)/services/workspaces.c
 
-$(TARGET): $(SRCS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRCS) $(LIBS)
+OBJS   = $(SRCS:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
+TARGET = $(BUILD_DIR)/kerosene
 
-css:
-	sass styles/main.scss styles/main.css --no-source-map
+all: $(TARGET)
+	@cp $(TARGET) kerosene
+
+$(TARGET): $(OBJS)
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(OBJS) -o $(TARGET) $(LIBS)
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(TARGET) styles/main.css
+	rm -rf $(BUILD_DIR)
+	rm -f kerosene
+
+.PHONY: all clean

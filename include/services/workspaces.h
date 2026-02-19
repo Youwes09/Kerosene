@@ -3,6 +3,6 @@
 
 #include <gtk/gtk.h>
 
-void init_workspaces_service(GtkWidget *ws_label, GtkWidget *t_label);
+void init_workspaces_service(GtkWidget *ws_l, GtkWidget *t_l);
 
 #endif
