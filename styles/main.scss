@@ -1,31 +1,60 @@
+$text:     #cdd6f4;
+$subtext:  rgba(205, 214, 244, 0.60);
+$green:    #a6e3a1;
+$yellow:   #f9e2af;
+$red:      #f38ba8;
+$lavender: #b4befe;
+$border:   rgba(166, 227, 161, 0.18);
+
+/* Bar */
 .Bar {
   font-size: 14px;
-  background: transparent;
+  background-color: transparent;
+}
+
+/*
+   Bar: same etched-glass language as the launcher but much lighter.
+   - Green gradient from left (matching launcher top-left highlight)
+   - Top border brighter: the light-catch on the top glass edge
+   - Outer glow: same faint green phosphor bleed
+   - Inner bevel: hairline white inset on top, unifying both elements
+*/
+.Bar.bar-style-floating {
+  background-image: linear-gradient(
+    105deg,
+    rgba(166, 227, 161, 0.08) 0%,
+    rgba(166, 227, 161, 0.04) 20%,
+    rgba(255, 255, 255, 0.00) 45%,
+    transparent 100%
+  );
+  border: 1px solid $border;
+  border-top-color: rgba(166, 227, 161, 0.35);
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin: 6px 10px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 0 24px rgba(166, 227, 161, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .Bar label {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "JetBrainsMono Nerd Font", "Phosphor", "JetBrains Mono", monospace;
   font-size: 14px;
-  color: #cdd6f4;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color: $text;
 }
 
-.bar-style-floating {
-  background: linear-gradient(
-    105deg,
-    rgba(166, 227, 161, 0.07) 0%,
-    rgba(166, 227, 161, 0.04) 18%,
-    rgba(255, 255, 255, 0.00) 42%,
-    transparent               100%
-  );
-  border: 1px solid rgba(166, 227, 161, 0.18);
-  border-radius: 10px;
-  box-shadow:
-    inset 0  1px 2px rgba(0, 0, 0, 0.10),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.06),
-    inset 0  1px 0   rgba(166, 227, 161, 0.08);
-  padding: 6px 12px;
-  margin: 6px 10px;
+.Bar .Workspaces {
+  margin: 0 12px;
+  color: $lavender;
+  font-weight: bold;
+}
+
+.Bar .window-title {
+  color: $subtext;
+  font-style: italic;
+  font-size: 13px;
+  margin: 0 16px;
 }
 
 .drawer-content {
@@ -33,51 +62,162 @@
 }
 
 .Bar .stat-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
-  color: #cdd6f4;
+  color: $text;
   margin: 0 6px;
-  opacity: 0.9;
-  transition: opacity 0.3s ease;
 }
 
-.Bar .Workspaces {
-  margin: 0 12px;
-  color: #b4befe;
-  font-weight: bold;
-  letter-spacing: 0.08em;
-}
-
-.Bar .window-title {
-  color: rgba(205, 214, 244, 0.6);
-  font-style: italic;
-  font-size: 13px;
-  margin: 0 16px;
+.Bar .drawer-toggle {
+  font-family: "Phosphor";
+  color: rgba(205, 214, 244, 0.45);
+  font-size: 20px;
+  padding: 2px 6px;
 }
 
 .Bar .battery-label {
-  color: #a6e3a1;
+  font-size: 14px;
+  color: $green;
   font-weight: 500;
   padding: 2px 8px;
 }
 
-.Bar .battery-label.warning { color: #f9e2af; }
-.Bar .battery-label.critical { color: #f38ba8; }
+.Bar .battery-label.warning  { color: $yellow; }
+.Bar .battery-label.critical  { color: $red; }
 
 .Bar .clock {
-  color: #f9e2af;
+  color: $yellow;
   font-weight: 500;
   margin-left: 10px;
 }
 
-.Bar .drawer-toggle {
-  color: rgba(205, 214, 244, 0.45);
-  font-size: 14px;
-  padding: 2px 6px;
-  transition: all 0.2s ease;
+/* Launcher */
+.launcher-box {
+  background-image: linear-gradient(
+    160deg,
+    rgba(166, 227, 161, 0.09) 0%,
+    rgba(166, 227, 161, 0.04) 25%,
+    rgba(205, 214, 244, 0.02) 60%,
+    transparent 100%
+  );
+  background-color: rgba(18, 18, 28, 0.78);
+  border: 1px solid $border;
+  border-top-color: rgba(166, 227, 161, 0.38);
+  border-radius: 14px;
+  padding: 18px;
+  min-width: 480px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 32px rgba(166, 227, 161, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-.Bar .drawer-toggle:hover {
-  color: #cdd6f4;
+.launcher-box entry {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 14px;
+  background-color: rgba(0, 0, 0, 0.28);
+  color: $text;
+  border: 1px solid rgba(166, 227, 161, 0.12);
+  border-top-color: rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 10px 14px;
+  caret-color: $lavender;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.launcher-box entry:focus {
+  border-color: rgba(180, 190, 254, 0.45);
+  border-top-color: rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 0 0 2px rgba(180, 190, 254, 0.12),
+    0 0 12px rgba(180, 190, 254, 0.08);
+}
+
+.launcher-box entry undershoot,
+.launcher-box entry overshoot { background: none; }
+
+.launcher-box entry placeholder {
+  color: $subtext;
+  font-style: italic;
+}
+
+.launcher-scroll {
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.launcher-list {
+  background-color: transparent;
+  border: none;
+  margin-top: 8px;
+}
+
+.launcher-list > row {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 8px;
+  transition: background-color 80ms ease;
+}
+
+.launcher-list > row:hover {
+  background-color: rgba(205, 214, 244, 0.05);
+}
+
+.launcher-list > row:selected {
+  background-image: linear-gradient(
+    90deg,
+    rgba(166, 227, 161, 0.12) 0%,
+    rgba(180, 190, 254, 0.08) 100%
+  );
+  background-color: transparent;
+  border: 1px solid rgba(166, 227, 161, 0.15);
+  border-radius: 8px;
+  outline: none;
+}
+
+.launcher-list > row:selected:hover {
+  background-image: linear-gradient(
+    90deg,
+    rgba(166, 227, 161, 0.16) 0%,
+    rgba(180, 190, 254, 0.12) 100%
+  );
+}
+
+.launcher-row {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.launcher-row label {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  color: $subtext;
+}
+
+.launcher-list > row:selected .launcher-row label {
+  color: $text;
+  font-weight: 500;
+}
+
+.launcher-box scrollbar {
+  background-color: transparent;
+  border: none;
+}
+
+.launcher-box scrollbar slider {
+  background-color: rgba(205, 214, 244, 0.15);
+  border-radius: 4px;
+  min-width: 4px;
+  min-height: 4px;
+}
+
+.launcher-box scrollbar slider:hover {
+  background-color: rgba(205, 214, 244, 0.35);
 }
